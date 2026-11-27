@@ -1705,6 +1705,26 @@ tr:hover td {
     opacity: 1;
   }
 }
+
+/* Light theme: black cursor for visibility */
+[data-theme='light'] .cursor-dot {
+  background: #000;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+[data-theme='light'] .cursor-ring {
+  border-color: #000;
+}
+[data-theme='light'] .cursor-ring.cursor-hover {
+  background: rgba(0, 0, 0, 0.12);
+  border-color: #000;
+}
+[data-theme='light'] .cursor-glow {
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.18) 0%,
+    transparent 70%
+  );
+}
 /* Hide native cursor only when the custom cursor is active (main site) */
 @media (pointer: fine) {
   body.custom-cursor,
