@@ -8,7 +8,7 @@ export const sampleData = {
     location: 'India',
     email: 'prince@example.com',
     phone: '+91 00000 00000',
-    avatar: '',
+    avatar: 'https://picsum.photos/seed/prince-avatar/400/400',
     availability: 'Available for freelance & full-time',
     stats: {
       projects: '50+',
@@ -82,7 +82,7 @@ export const sampleData = {
       title: 'E-Commerce Platform',
       description:
         'A full-featured online store with cart, payments, and admin dashboard.',
-      image: '',
+      image: 'https://picsum.photos/seed/ecommerce/800/500',
       tags: ['React', 'Node.js', 'Stripe'],
       liveUrl: '#',
       repoUrl: 'https://github.com/PrinceBazad',
@@ -90,7 +90,7 @@ export const sampleData = {
     {
       title: 'Task Manager App',
       description: 'Real-time collaborative task management with drag-and-drop boards.',
-      image: '',
+      image: 'https://picsum.photos/seed/tasks/800/500',
       tags: ['React', 'Firebase', 'Tailwind'],
       liveUrl: '#',
       repoUrl: 'https://github.com/PrinceBazad',
@@ -98,7 +98,7 @@ export const sampleData = {
     {
       title: 'Portfolio Website',
       description: 'This very site — a fast, accessible personal portfolio.',
-      image: '',
+      image: 'https://picsum.photos/seed/portfolio/800/500',
       tags: ['Vanilla JS', 'Firebase', 'CSS'],
       liveUrl: '#',
       repoUrl: 'https://github.com/PrinceBazad/newportfolio',
@@ -140,7 +140,7 @@ export const sampleData = {
       name: 'Alex Client',
       role: 'CEO, Startup Inc',
       company: 'Startup Inc',
-      avatar: '',
+      avatar: 'https://picsum.photos/seed/alex/100/100',
       rating: 5,
       text: 'Prince delivered an outstanding product ahead of schedule. Highly recommended!',
     },
@@ -148,7 +148,7 @@ export const sampleData = {
       name: 'Sam Manager',
       role: 'Product Manager',
       company: 'Tech Company',
-      avatar: '',
+      avatar: 'https://picsum.photos/seed/sam/100/100',
       rating: 5,
       text: 'One of the best developers I have worked with. Clean code and great communication.',
     },

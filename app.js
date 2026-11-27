@@ -239,6 +239,14 @@ function renderContact(info) {
 
 /* -------------------- Interactivity -------------------- */
 
+const THEMES = [
+  { id: 'light', icon: '🌙', label: 'Light' },
+  { id: 'dark', icon: '☀️', label: 'Dark' },
+  { id: 'neon', icon: '🌈', label: 'Neon' },
+  { id: 'sunset', icon: '🌅', label: 'Sunset' },
+  { id: 'ocean', icon: '🌊', label: 'Ocean' },
+];
+
 function initTheme() {
   const saved = localStorage.getItem('theme');
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -247,17 +255,105 @@ function initTheme() {
   updateThemeIcon(theme);
 
   $('#themeToggle').addEventListener('click', () => {
-    const next =
-      document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    updateThemeIcon(next);
+    const current = document.documentElement.getAttribute('data-theme');
+    const idx = THEMES.findIndex((t) => t.id === current);
+    const next = THEMES[(idx + 1) % THEMES.length];
+    document.documentElement.setAttribute('data-theme', next.id);
+    localStorage.setItem('theme', next.id);
+    updateThemeIcon(next.id);
+    pulseCursor();
   });
 }
 
 function updateThemeIcon(theme) {
   const icon = $('#themeIcon');
-  if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+  const meta = THEMES.find((t) => t.id === theme);
+  if (icon && meta) icon.textContent = meta.icon;
+}
+
+/* -------------------- Custom animated cursor -------------------- */
+function initCursor() {
+  const dot = $('#cursorDot');
+  const ring = $('#cursorRing');
+  const glow = $('#cursorGlow');
+  if (!dot || !ring || !glow) return;
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  let mx = window.innerWidth / 2;
+  let my = window.innerHeight / 2;
+  let rx = mx;
+  let ry = my;
+  let gx = mx;
+  let gy = my;
+
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX;
+    my = e.clientY;
+    dot.style.transform = `translate(${mx}px, ${my}px)`;
+  });
+
+  function loop() {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    gx += (mx - gx) * 0.06;
+    gy += (my - gy) * 0.06;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    glow.style.transform = `translate(${gx}px, ${gy}px)`;
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // Grow ring when hovering interactive elements
+  const hoverSel = 'a, button, input, textarea, .project-card, .testimonial-card, .skill-category';
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest(hoverSel)) ring.classList.add('cursor-hover');
+  });
+  document.addEventListener('mouseout', (e) => {
+    if (e.target.closest(hoverSel)) ring.classList.remove('cursor-hover');
+  });
+  document.addEventListener('mousedown', () => ring.classList.add('cursor-down'));
+  document.addEventListener('mouseup', () => ring.classList.remove('cursor-down'));
+}
+
+let cursorPulseTimer = null;
+function pulseCursor() {
+  const ring = $('#cursorRing');
+  if (!ring) return;
+  ring.classList.add('cursor-pulse');
+  clearTimeout(cursorPulseTimer);
+  cursorPulseTimer = setTimeout(() => ring.classList.remove('cursor-pulse'), 500);
+}
+
+/* -------------------- Magnetic buttons -------------------- */
+function initMagnetic() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  document.querySelectorAll('.btn, .social-link, .icon-btn').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      el.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
+}
+
+/* -------------------- 3D tilt cards -------------------- */
+function initTilt() {
+  if (window.matchMedia('(pointer: coarse)').matches) return;
+  document.querySelectorAll('.project-card, .testimonial-card, .stat-card').forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(800px) rotateY(${px * 8}deg) rotateX(${-py * 8}deg) translateY(-4px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = '';
+    });
+  });
 }
 
 function initMenu() {
@@ -340,6 +436,7 @@ function initContactForm() {
 
 async function init() {
   initTheme();
+  initCursor();
   initMenu();
   initReveal();
   initContactForm();
@@ -368,6 +465,8 @@ async function init() {
 
   // Re-trigger reveal after dynamic content
   initReveal();
+  initMagnetic();
+  initTilt();
 }
 
 document.addEventListener('DOMContentLoaded', init);
