@@ -41,6 +41,22 @@ export const COLLECTIONS = {
   messages: 'messages',
 };
 
+// Remove undefined values (Firestore rejects them); recurse into objects/arrays.
+function sanitize(value) {
+  if (Array.isArray(value)) {
+    return value.map(sanitize).filter((v) => v !== undefined);
+  }
+  if (value && typeof value === 'object' && !(value instanceof Date)) {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      const sv = sanitize(v);
+      if (sv !== undefined) out[k] = sv;
+    }
+    return out;
+  }
+  return value === undefined ? undefined : value;
+}
+
 // Generic fetch helper: returns array of { id, ...data }
 export async function fetchCollection(name) {
   const snap = await getDocs(collection(db, name));
@@ -48,11 +64,11 @@ export async function fetchCollection(name) {
 }
 
 export async function addItem(name, data) {
-  return addDoc(collection(db, name), data);
+  return addDoc(collection(db, name), sanitize(data));
 }
 
 export async function updateItem(name, id, data) {
-  return updateDoc(doc(db, name, id), data);
+  return updateDoc(doc(db, name, id), sanitize(data));
 }
 
 export async function deleteItem(name, id) {
@@ -60,7 +76,7 @@ export async function deleteItem(name, id) {
 }
 
 export async function setItem(name, id, data) {
-  return setDoc(doc(db, name, id), data);
+  return setDoc(doc(db, name, id), sanitize(data));
 }
 
 export { signInWithEmailAndPassword, signOut, onAuthStateChanged };
