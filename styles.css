@@ -459,8 +459,8 @@ select {
 
 .avatar-wrapper {
   position: relative;
-  width: 240px;
-  height: 240px;
+  width: 340px;
+  height: 340px;
 }
 
 .avatar-ring {
@@ -1477,8 +1477,8 @@ tr:hover td {
     width: 100%;
   }
   .avatar-wrapper {
-    width: 180px;
-    height: 180px;
+    width: 240px;
+    height: 240px;
   }
 }
 
