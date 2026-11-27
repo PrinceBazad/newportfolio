@@ -25,7 +25,8 @@ const SCHEMAS = {
   projects: [
     { key: 'title', label: 'Title', type: 'text' },
     { key: 'description', label: 'Description', type: 'textarea' },
-    { key: 'image', label: 'Image URL', type: 'text' },
+    { key: 'image', label: 'Cover Image URL', type: 'text' },
+    { key: 'images', label: 'Gallery Images (one URL per line)', type: 'textarea' },
     { key: 'tags', label: 'Tags (comma separated)', type: 'text' },
     { key: 'liveUrl', label: 'Live URL', type: 'text' },
     { key: 'repoUrl', label: 'Repo URL', type: 'text' },
@@ -397,6 +398,9 @@ function formatFieldValue(v, field) {
   if (field.key === 'tags' || field.key === 'tech') {
     return Array.isArray(v) ? v.join(', ') : v || '';
   }
+  if (field.key === 'images') {
+    return Array.isArray(v) ? v.join('\n') : v || '';
+  }
   return v ?? '';
 }
 
@@ -416,6 +420,11 @@ function parseFormData(schema, form) {
     } else if (f.key === 'tags' || f.key === 'tech') {
       out[f.key] = String(raw || '')
         .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+    } else if (f.key === 'images') {
+      out[f.key] = String(raw || '')
+        .split('\n')
         .map((s) => s.trim())
         .filter(Boolean);
     } else if (f.type === 'number') {

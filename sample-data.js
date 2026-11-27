@@ -83,6 +83,11 @@ export const sampleData = {
       description:
         'A full-featured online store with cart, payments, and admin dashboard.',
       image: 'https://picsum.photos/seed/ecommerce/800/500',
+      images: [
+        'https://picsum.photos/seed/ecommerce/800/500',
+        'https://picsum.photos/seed/ecommerce-2/800/500',
+        'https://picsum.photos/seed/ecommerce-3/800/500',
+      ],
       tags: ['React', 'Node.js', 'Stripe'],
       liveUrl: '#',
       repoUrl: 'https://github.com/PrinceBazad',

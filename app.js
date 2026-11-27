@@ -122,8 +122,10 @@ function renderSkills(skills) {
 function renderProjects(projects) {
   $('#projectsGrid').innerHTML = projects
     .map(
-      (p) => `
-    <article class="project-card">
+      (p, i) => `
+    <a class="project-card" href="project.html?id=${encodeURIComponent(p.id || 'sample-' + i)}" aria-label="View ${escapeHtml(
+        p.title || 'project'
+      )} details">
       ${
         p.image
           ? `<img class="project-image" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}">`
@@ -136,19 +138,15 @@ function renderProjects(projects) {
           ${(p.tags || []).map((t) => `<span class="project-tag">${escapeHtml(t)}</span>`).join('')}
         </div>
         <div class="project-links">
-          ${
-            p.liveUrl
-              ? `<a class="project-link primary" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener">Live Demo →</a>`
-              : ''
-          }
+          <span class="project-link primary">View Details →</span>
           ${
             p.repoUrl
-              ? `<a class="project-link secondary" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener">Source</a>`
+              ? `<span class="project-link secondary">Source</span>`
               : ''
           }
         </div>
       </div>
-    </article>`
+    </a>`
     )
     .join('');
 }
@@ -278,6 +276,8 @@ function initCursor() {
   const glow = $('#cursorGlow');
   if (!dot || !ring || !glow) return;
   if (window.matchMedia('(pointer: coarse)').matches) return;
+
+  document.body.classList.add('custom-cursor');
 
   let mx = window.innerWidth / 2;
   let my = window.innerHeight / 2;
