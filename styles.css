@@ -714,6 +714,12 @@ select {
   justify-content: center;
   font-size: 1.25rem;
   background: var(--primary-light);
+  overflow: hidden;
+}
+.skill-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .skill-category-header h3 {
   font-size: 1.25rem;

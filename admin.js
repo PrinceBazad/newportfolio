@@ -21,6 +21,7 @@ const SCHEMAS = {
   skills: [
     { key: 'category', label: 'Category', type: 'text' },
     { key: 'icon', label: 'Icon (emoji)', type: 'text' },
+    { key: 'iconImage', label: 'Icon Image (replaces emoji)', type: 'image' },
     { key: 'items', label: 'Items (name:level per line)', type: 'textarea' },
   ],
   projects: [

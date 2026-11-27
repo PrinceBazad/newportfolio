@@ -95,7 +95,11 @@ function renderSkills(skills) {
       (cat) => `
     <div class="skill-category">
       <div class="skill-category-header">
-        <span class="skill-category-icon">${escapeHtml(cat.icon || '💡')}</span>
+        <span class="skill-category-icon">${
+          cat.iconImage
+            ? `<img src="${escapeHtml(cat.iconImage)}" alt="${escapeHtml(cat.category || '')}" class="skill-icon-img">`
+            : escapeHtml(cat.icon || '💡')
+        }</span>
         <h3>${escapeHtml(cat.category || '')}</h3>
       </div>
       <div class="skill-items">
