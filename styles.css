@@ -464,23 +464,17 @@ select {
 }
 
 .avatar-ring {
-  position: absolute;
-  inset: -12px;
-  border-radius: 50%;
-  background: var(--gradient);
-  opacity: 0.3;
-  animation: spin 8s linear infinite;
+  display: none;
 }
 
 .avatar-card {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   overflow: hidden;
-  border: 4px solid var(--bg);
-  box-shadow: var(--shadow-xl);
-  background: var(--bg-elevated);
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -490,6 +484,14 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+}
+[data-theme='dark'] .avatar-img,
+[data-theme='neon'] .avatar-img,
+[data-theme='sunset'] .avatar-img,
+[data-theme='ocean'] .avatar-img {
+  mix-blend-mode: normal;
 }
 
 .avatar-placeholder {
@@ -1707,6 +1709,11 @@ tr:hover td {
 }
 
 /* Light theme: black cursor for visibility */
+[data-theme='light'] .cursor-dot,
+[data-theme='light'] .cursor-ring,
+[data-theme='light'] .cursor-glow {
+  mix-blend-mode: normal;
+}
 [data-theme='light'] .cursor-dot {
   background: #000;
   box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
@@ -1807,12 +1814,13 @@ tr:hover td {
 }
 
 /* Avatar ring already spins; add glow pulse */
+/* Avatar printed-on-page look; subtle hover zoom only */
 .avatar-card {
-  transition: transform 0.4s var(--transition), box-shadow 0.4s var(--transition);
+  transition: transform 0.4s var(--transition);
 }
 .avatar-wrapper:hover .avatar-card {
-  transform: scale(1.05) rotate(-2deg);
-  box-shadow: var(--shadow-xl), var(--shadow-glow);
+  transform: scale(1.03);
+  box-shadow: none;
 }
 
 /* Testimonial + stat card glow on hover */
