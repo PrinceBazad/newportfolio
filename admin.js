@@ -9,6 +9,7 @@ import {
   updateItem,
   deleteItem,
   setItem,
+  uploadImage,
   COLLECTIONS,
 } from './firebase-config.js';
 import { sampleData } from './sample-data.js';
@@ -25,8 +26,8 @@ const SCHEMAS = {
   projects: [
     { key: 'title', label: 'Title', type: 'text' },
     { key: 'description', label: 'Description', type: 'textarea' },
-    { key: 'image', label: 'Cover Image URL', type: 'text' },
-    { key: 'images', label: 'Gallery Images (one URL per line)', type: 'textarea' },
+    { key: 'image', label: 'Cover Image', type: 'image' },
+    { key: 'images', label: 'Gallery Images', type: 'images' },
     { key: 'tags', label: 'Tags (comma separated)', type: 'text' },
     { key: 'liveUrl', label: 'Live URL', type: 'text' },
     { key: 'repoUrl', label: 'Repo URL', type: 'text' },
@@ -48,7 +49,7 @@ const SCHEMAS = {
     { key: 'name', label: 'Name', type: 'text' },
     { key: 'role', label: 'Role', type: 'text' },
     { key: 'company', label: 'Company', type: 'text' },
-    { key: 'avatar', label: 'Avatar URL', type: 'text' },
+    { key: 'avatar', label: 'Avatar', type: 'image' },
     { key: 'rating', label: 'Rating (1-5)', type: 'number' },
     { key: 'text', label: 'Quote', type: 'textarea' },
   ],
@@ -298,6 +299,29 @@ function openModal(name, item = null) {
           val
         )}</textarea></div>`;
       }
+      if (f.type === 'image') {
+        return `<div class="form-group">
+          <label for="${id}">${f.label}</label>
+          <input id="${id}" name="${f.key}" type="text" value="${escapeHtml(val)}" placeholder="Paste image URL or upload a photo">
+          <div class="upload-row">
+            <input class="file-input" type="file" accept="image/*" data-upload="${f.key}">
+            <img class="upload-preview" data-preview="${f.key}" src="${escapeHtml(val)}" alt="" ${
+          val ? '' : 'hidden'
+        }>
+          </div>
+        </div>`;
+      }
+      if (f.type === 'images') {
+        return `<div class="form-group">
+          <label for="${id}">${f.label}</label>
+          <textarea id="${id}" name="${f.key}" rows="3" placeholder="One image URL per line, or upload photos below">${escapeHtml(
+            val
+          )}</textarea>
+          <div class="upload-row">
+            <input class="file-input" type="file" accept="image/*" multiple data-upload="${f.key}">
+          </div>
+        </div>`;
+      }
       return `<div class="form-group"><label for="${id}">${f.label}</label><input id="${id}" name="${
         f.key
       }" type="${f.type}" value="${escapeHtml(val)}"></div>`;
@@ -306,6 +330,8 @@ function openModal(name, item = null) {
     `<button type="submit" class="btn btn-primary w-full">${
       item ? 'Save Changes' : 'Add'
     }</button>`;
+
+  wireUploads(form);
 
   form.onsubmit = async (e) => {
     e.preventDefault();
@@ -319,6 +345,48 @@ function openModal(name, item = null) {
   $('#modal').hidden = false;
 }
 
+// Wire file inputs so selected photos upload to Storage and fill the URL field(s).
+function wireUploads(form) {
+  form.querySelectorAll('.file-input[data-upload]').forEach((input) => {
+    input.addEventListener('change', async () => {
+      const key = input.dataset.upload;
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      const urlInput = form.querySelector(`[name="${key}"]`);
+      const preview = form.querySelector(`[data-preview="${key}"]`);
+      input.disabled = true;
+      const original = urlInput ? urlInput.value : '';
+      try {
+        const urls = [];
+        for (const file of files) {
+          const url = await uploadImage(file, key === 'avatar' ? 'avatars' : 'projects');
+          if (url) urls.push(url);
+        }
+        if (key === 'images') {
+          // append to existing newline-separated list
+          const existing = (urlInput?.value || '')
+            .split('\n')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          urlInput.value = [...existing, ...urls].join('\n');
+        } else if (urls[0]) {
+          urlInput.value = urls[0];
+          if (preview) {
+            preview.src = urls[0];
+            preview.hidden = false;
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        alert('✗ Upload failed: ' + (err.message || err));
+        if (urlInput) urlInput.value = original;
+      } finally {
+        input.disabled = false;
+      }
+    });
+  });
+}
+
 function openPersonalModal(info) {
   $('#modalTitle').textContent = 'Edit Personal Info';
   const form = $('#modalForm');
@@ -330,8 +398,8 @@ function openPersonalModal(info) {
     ['location', 'Location'],
     ['email', 'Email'],
     ['phone', 'Phone'],
-    ['avatar', 'Avatar URL'],
   ];
+  const avatarVal = info.avatar || '';
   form.innerHTML =
     fields
       .map(([k, label]) => {
@@ -341,6 +409,16 @@ function openPersonalModal(info) {
         )}"></div>`;
       })
       .join('') +
+    `<div class="form-group">
+      <label>Avatar</label>
+      <input name="avatar" value="${escapeHtml(avatarVal)}" placeholder="Paste image URL or upload a photo">
+      <div class="upload-row">
+        <input class="file-input" type="file" accept="image/*" data-upload="avatar">
+        <img class="upload-preview" data-preview="avatar" src="${escapeHtml(avatarVal)}" alt="" ${
+      avatarVal ? '' : 'hidden'
+    }>
+      </div>
+    </div>` +
     `<div class="form-group"><label>Stats (projects, years, clients, satisfaction)</label>
       <input name="stats" value="${escapeHtml(
         [info.stats?.projects, info.stats?.years, info.stats?.clients, info.stats?.satisfaction]
@@ -352,6 +430,8 @@ function openPersonalModal(info) {
         (info.social || []).map((s) => `${s.name},${s.url},${s.icon}`).join('\n')
       )}</textarea></div>
      <button type="submit" class="btn btn-primary w-full">Save</button>`;
+
+  wireUploads(form);
 
   form.onsubmit = async (e) => {
     e.preventDefault();
