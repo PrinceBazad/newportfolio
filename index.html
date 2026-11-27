@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prince Bazad - Full Stack Developer Portfolio">
+  <title>Prince Bazad | Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  <header id="header" class="header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a href="#" class="logo" aria-label="Home">Prince Bazad</a>
+      
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="admin.html" class="btn btn-primary">Admin</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">
+          <span class="theme-icon" id="themeIcon">🌙</span>
+        </button>
+        <button id="menuToggle" class="icon-btn menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <span class="hamburger" id="hamburger">☰</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="hero-text reveal">
+          <div class="badge-inline">
+            <span>⚡</span>
+            <span>Available for freelance & full-time</span>
+          </div>
+          
+          <h1 id="hero-title" class="hero-title">
+            Hi, I'm <span class="gradient-text" id="heroName">Prince Bazad</span>
+          </h1>
+          
+          <p class="hero-role" id="heroRole">Full Stack Developer</p>
+          
+          <p class="hero-tagline" id="heroTagline">Building scalable web applications with modern technologies</p>
+          
+          <p class="hero-bio" id="heroBio"></p>
+          
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary btn-lg">View Projects</a>
+            <a href="#contact" class="btn btn-secondary btn-lg">Get In Touch</a>
+          </div>
+          
+          <div class="hero-social" id="heroSocial"></div>
+        </div>
+        
+        <div class="hero-visual reveal" style="animation-delay: 200ms">
+          <div class="avatar-wrapper">
+            <div class="avatar-ring" aria-hidden="true"></div>
+            <div class="avatar-card">
+              <img id="heroAvatar" src="" alt="" class="avatar-img">
+              <div class="avatar-placeholder" id="avatarPlaceholder" style="display: none;">
+                <span class="code-icon">⌨️</span>
+                <code>console.log('Hello World');</code>
+              </div>
+            </div>
+          </div>
+          
+          <div class="stats-card reveal" style="animation-delay: 400ms">
+            <div class="stats-header">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Live Status</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-value" id="statProjects">50+</div>
+                <div class="stat-label">Projects</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="statYears">5+</div>
+                <div class="stat-label">Years Exp</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="statClients">30+</div>
+                <div class="stat-label">Clients</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value" id="statSatisfaction">100%</div>
+                <div class="stat-label">Satisfaction</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="scroll-indicator" aria-hidden="true">⌄</div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 id="about-title" class="section-title">About Me</h2>
+          <p class="section-subtitle">Get to know me better</p>
+        </header>
+        
+        <div class="about-grid">
+          <div class="about-content reveal">
+            <div class="bio-text" id="bioText"></div>
+            
+            <div class="highlights" id="highlights"></div>
+          </div>
+          
+          <div class="about-values reveal">
+            <h3 class="values-title">What I Value</h3>
+            <ul class="values-list" id="valuesList"></ul>
+            
+            <div class="tech-stack">
+              <h3 class="stack-title">Tech Stack</h3>
+              <div class="stack-tags" id="stackTags"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 id="skills-title" class="section-title">Skills & Expertise</h2>
+          <p class="section-subtitle">Technologies I work with</p>
+        </header>
+        
+        <div class="skills-container" id="skillsContainer"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 id="projects-title" class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">A selection of my recent work</p>
+        </header>
+        
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 id="experience-title" class="section-title">Experience & Education</h2>
+          <p class="section-subtitle">My professional journey</p>
+        </header>
+        
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 id="testimonials-title" class="section-title">Testimonials</h2>
+          <p class="section-subtitle">What others say about me</p>
+        </header>
+        
+        <div class="testimonials-carousel" id="testimonialsCarousel"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <h2 id="contact-title" class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">Have a project in mind? Let's chat.</p>
+        </header>
+        
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <h3>Let's work together</h3>
+            <p class="contact-desc">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.</p>
+            
+            <div class="contact-methods" id="contactMethods"></div>
+            
+            <div class="contact-social" id="contactSocial"></div>
+          </div>
+          
+          <form id="contactForm" class="contact-form reveal card" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Your name">
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="your@email.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" required placeholder="Project inquiry, collaboration, etc.">
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">
+              <span class="btn-text">Send Message</span>
+              <span class="btn-loading" style="display: none;">Sending...</span>
+            </button>
+            <div id="formStatus" class="form-status" style="display: none;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="currentYear"></span> Prince Bazad. Built with vanilla JS & Firebase.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="sample-data.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
